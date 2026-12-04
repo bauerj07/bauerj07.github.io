@@ -255,3 +255,31 @@ a.frame:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--
   .mark { font-size: 17px; gap: 8px; }
   .mark img { width: 26px; height: 26px; }
 }
+
+/* Design system sections: brand comparison, contrast pills, rules, token tiles */
+.ba.even { grid-template-columns: 1fr 1fr; }
+.pills { width: 100%; border-collapse: collapse; font-size: 17px; margin: 22px 0 30px; }
+.pills th { text-align: left; font-size: 14px; font-weight: 800; color: var(--navy); padding: 0 8px 8px 0; border-bottom: 2px solid var(--navy); }
+.pills td { padding: 12px 8px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.pill { display: inline-block; font-size: 14px; font-weight: 700; line-height: 1; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+.ratio { display: block; font-size: 14px; color: var(--mute); margin-top: 6px; white-space: nowrap; }
+.ratio.bad::before { content: "Fails "; } .ratio.ok::before { content: "Passes "; }
+.rules { background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 20px; margin: 22px 0 28px; font-size: 15px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; }
+.rules code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+@media (max-width: 640px) { .ba.even { grid-template-columns: 1fr; } .pills { font-size: 15px; } }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0 8px; }
+.mode { border-radius: 14px; padding: 18px; border: 3px solid var(--navy); box-shadow: 4px 4px 0 var(--navy); font-family: Roboto, "Helvetica Neue", Arial, sans-serif; }
+.mode .lbl { font-size: 13px; font-weight: 700; margin: 0 0 10px; }
+.mode .tile { padding: 16px; border: 1px solid; }
+.mode .t { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+.mode .v { font-size: 38px; font-weight: 700; line-height: 1; margin: 0 0 4px; }
+.mode .s { font-size: 14px; margin: 0 0 14px; }
+.mode .b { display: inline-block; font-size: 15px; font-weight: 500; padding: 10px 16px; color: #fff; }
+.modes + .cap { font-size: 14px; color: var(--mute); margin: 0 0 28px; }
+@media (max-width: 640px) { .modes { grid-template-columns: 1fr; } }
+
+/* Chips: what the work involved, then what it's built with */
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 18px; }
+.chips li { font-size: 14px; font-weight: 700; line-height: 1; padding: 7px 12px; border-radius: 999px; background: var(--hi-soft); color: var(--navy); border: 1.5px solid transparent; white-space: nowrap; }
+.chips li.tech { background: #fff; color: var(--mute); border-color: var(--rule); font-weight: 600; }
+.cs-top .chips { margin-top: 18px; }

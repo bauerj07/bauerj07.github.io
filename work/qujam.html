@@ -9,18 +9,6 @@
   <link rel="icon" href="../images/JB%2032.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Caveat:wght@500..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/site.css">
-  <style>
-    .ba.even { grid-template-columns: 1fr 1fr; }
-    .pills { width: 100%; border-collapse: collapse; font-size: 17px; margin: 22px 0 30px; }
-    .pills th { text-align: left; font-size: 14px; font-weight: 800; color: var(--navy); padding: 0 8px 8px 0; border-bottom: 2px solid var(--navy); }
-    .pills td { padding: 12px 8px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
-    .pill { display: inline-block; font-size: 14px; font-weight: 700; line-height: 1; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
-    .ratio { display: block; font-size: 14px; color: var(--mute); margin-top: 6px; white-space: nowrap; }
-    .ratio.bad::before { content: "Fails "; } .ratio.ok::before { content: "Passes "; }
-    .rules { background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 20px; margin: 22px 0 28px; font-size: 15px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; }
-    .rules code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-    @media (max-width: 640px) { .ba.even { grid-template-columns: 1fr; } .pills { font-size: 15px; } }
-  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -43,8 +31,8 @@
         <a class="back" href="../#work">All the work</a>
         <p class="who">Ad tech</p>
         <h1 style="view-transition-name: t-qujam">Making a self-serve ad platform feel simple</h1>
-        <p class="lead">A self-serve platform where small businesses and agencies run location-targeted ads across display, streaming video, pre-roll and audio. Rev3 took over design and development in September 2025. I rebuilt campaign setup so each step asks one thing at a time, and helped turn a new targeting idea into the platform's most successful feature. Payment volume grew 79% over the next thirteen months.</p>
-        <ul class="facts"><li><b>My role:</b> Product designer, sole designer</li><li><b>Team:</b> Rev3 Labs</li><li><b>Status:</b> Live, ongoing</li></ul>
+        <p class="lead">A self-serve platform where small businesses and agencies run location-targeted ads across display, streaming video, pre-roll and audio. Rev3 took over design and development in September 2025. I rebuilt campaign setup so each step asks one thing at a time, and helped turn a new targeting idea into the platform's most successful feature. Payment volume grew 79% over the next thirteen months. When the business decided to let partners run it under their own brand, I designed the white-label theming and a design system that AI coding tools can follow as well as people.</p>
+        <ul class="facts"><li><b>My role:</b> Product designer, sole designer</li><li><b>Team:</b> Rev3 Labs</li><li><b>Status:</b> Live, ongoing</li></ul><ul class="chips" aria-label="What the work involved and what it's built with"><li>Product design</li><li>AI-ready design system</li><li>White-label theming</li><li>Accessibility</li><li class="tech">Vue.js</li><li class="tech">AWS</li><li class="tech">Stripe</li></ul>
       </div>
     </section>
     <div class="col">
@@ -95,7 +83,7 @@
 </ul>
 <p>Not all of that is design. The business stepped up its marketing over the same stretch, and the platform was maturing on its own. But more advertisers launching more campaigns by themselves is exactly what less friction should produce, and Hyper-Grid has been the most successful feature we've shipped.</p>
 <h2>Now: one product, many brands</h2>
-<p>The next phase lets agencies and resellers run the platform under their own name, on their own web address. That changes what a color is. A partner's brand color replaces ours when the page loads, so any orange typed straight into the code becomes a bug on someone else's site. And a partner's color could be anything, so nothing can assume white text will read on it.</p>
+<p>The business decided to let agencies and resellers run the platform under their own name, on their own web address. My job was to make that work in the design. That changes what a color is. A partner's brand color replaces ours when the page loads, so any orange typed straight into the code becomes a bug on someone else's site. And a partner's color could be anything, so nothing can assume white text will read on it.</p>
 <p>Before we built more on top, I wrote the design system down. I used AI to pull every color, type size, spacing value and component out of the production code. Then I went through it by hand: what each value is for, where the code breaks its own rules, and what fails accessibility.</p>
 <div class="ba even">
 <figure><img src="../images/work/qujam-brand-default.jpg" alt="The sign-in screen in the platform's default orange brand" width="1200" height="750" loading="lazy"><figcaption>Default brand</figcaption></figure>

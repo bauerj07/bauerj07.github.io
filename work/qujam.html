@@ -9,6 +9,18 @@
   <link rel="icon" href="../images/JB%2032.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&family=Caveat:wght@500..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .ba.even { grid-template-columns: 1fr 1fr; }
+    .pills { width: 100%; border-collapse: collapse; font-size: 17px; margin: 22px 0 30px; }
+    .pills th { text-align: left; font-size: 14px; font-weight: 800; color: var(--navy); padding: 0 8px 8px 0; border-bottom: 2px solid var(--navy); }
+    .pills td { padding: 12px 8px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+    .pill { display: inline-block; font-size: 14px; font-weight: 700; line-height: 1; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+    .ratio { display: block; font-size: 14px; color: var(--mute); margin-top: 6px; white-space: nowrap; }
+    .ratio.bad::before { content: "Fails "; } .ratio.ok::before { content: "Passes "; }
+    .rules { background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 20px; margin: 22px 0 28px; font-size: 15px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; }
+    .rules code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    @media (max-width: 640px) { .ba.even { grid-template-columns: 1fr; } .pills { font-size: 15px; } }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -82,12 +94,39 @@
 <li><b>3.2x</b> as many campaigns delivering per day.</li>
 </ul>
 <p>Not all of that is design. The business stepped up its marketing over the same stretch, and the platform was maturing on its own. But more advertisers launching more campaigns by themselves is exactly what less friction should produce, and Hyper-Grid has been the most successful feature we've shipped.</p>
+<h2>Now: one product, many brands</h2>
+<p>The next phase lets agencies and resellers run the platform under their own name, on their own web address. That changes what a color is. A partner's brand color replaces ours when the page loads, so any orange typed straight into the code becomes a bug on someone else's site. And a partner's color could be anything, so nothing can assume white text will read on it.</p>
+<p>Before we built more on top, I wrote the design system down. I used AI to pull every color, type size, spacing value and component out of the production code. Then I went through it by hand: what each value is for, where the code breaks its own rules, and what fails accessibility.</p>
+<div class="ba even">
+<figure><img src="../images/work/qujam-brand-default.jpg" alt="The sign-in screen in the platform's default orange brand" width="1200" height="750" loading="lazy"><figcaption>Default brand</figcaption></figure>
+<figure><img src="../images/work/qujam-brand-partner.jpg" alt="The same sign-in screen in a partner's red brand, with the partner's logo" width="1200" height="750" loading="lazy"><figcaption>A partner's brand. Same screen, nothing redesigned</figcaption></figure>
+</div>
+<h3>Three tokens carry the brand</h3>
+<ul>
+<li><b>The fill.</b> The partner's color, used as-is on buttons, avatars and the active tab.</li>
+<li><b>Text on the fill.</b> Black or white, whichever contrasts more. It's calculated, not picked: orange and red both get black text (6.6:1 and 5.2:1). White would fail on both.</li>
+<li><b>The brand as text.</b> Links, outlines and focus rings use the same hue, darkened until it reaches 7:1 on white.</li>
+</ul>
+<p>Status colors never follow the brand. "Active" has to look like active on every partner's site.</p>
+<h3>Fix contrast without breaking what's live</h3>
+<p>Several campaign status pills shipped below the accessibility minimum of 4.5:1.</p>
+<table class="pills"><thead><tr><th>As shipped</th><th>In the system</th></tr></thead><tbody><tr><td><span class="pill" style="background:#c6ebc6;color:#10ab10">Active</span><span class="ratio bad">2.35:1</span></td><td><span class="pill" style="background:#c6ebc6;color:#0b6b0b">Active</span><span class="ratio ok">5.16:1</span></td></tr><tr><td><span class="pill" style="background:#fff0c3;color:#c1910d">Pending</span><span class="ratio bad">2.53:1</span></td><td><span class="pill" style="background:#fff0c3;color:#6b4f00">Pending</span><span class="ratio ok">6.74:1</span></td></tr><tr><td><span class="pill" style="background:#cef3fa;color:#409eff">Waiting</span><span class="ratio bad">2.36:1</span></td><td><span class="pill" style="background:#cef3fa;color:#0b5cad">Waiting</span><span class="ratio ok">5.66:1</span></td></tr></tbody></table>
+<p>Instead of restyling every screen at once, each failing value keeps its shipped version, with an accessible one beside it. New work uses the accessible version, and older screens move over as we touch them. Same rule as the rest of the project: nothing live breaks.</p>
+<h3>Written for people and for AI</h3>
+<p>More and more of the code on this project is written with AI tools, and then reviewed and tested. A coding tool follows the rules it's given and guesses where there aren't any. So the system is written as rules a model can follow, not only as a style guide for people:</p>
+<pre class="rules"><code>Every brand-colored pixel comes from a brand-* token. Never a hex value.
+Text on a brand fill uses brand-on-primary. Never assume white.
+Status colors are fixed. They never follow the partner's brand.
+Never show the platform's own name on a partner's site.</code></pre>
+<p>It also lists the old habits in the code, like hard-coded colors and a header copied into seven views, each with what to use instead. Fixes happen as files are touched, not in one risky rewrite.</p>
+<p><b>The trade-off.</b> Keeping old and new values side by side means the system is messier for a while. I'd rather have that than a big cleanup that puts live campaigns at risk.</p>
 <h2>How I worked</h2>
 <p>The CEO made the final calls. My job was to be the sounding board: bring options, say what was feasible and what it would cost, and push back when a request would make the product harder to use.</p>
 <h2>What I'd do with more time</h2>
 <p>With a lean budget you pick your battles, and a few are still on my list.</p>
 <ul>
 <li><b>Take step-by-step further.</b> The upload step could hold back the creative uploader until there's a landing page URL, the same way earlier steps reveal what comes next. The catch: some advertisers have their ads ready before the landing page exists and just want a draft in place. Requiring the URL first would block them. Do we let them keep going without it? It's a small screen, but it's exactly the kind of trade-off this product is full of.</li>
+<li><b>Prove the rules work.</b> Give an AI coding tool the same set of screen requests with and without the system, and count what comes back: hard-coded colors, components from outside the system, contrast failures. If the rules are doing their job, those numbers should drop to near zero.</li>
 <li><b>Harden the sync behind the scenes.</b> Every campaign touches two outside systems, and campaign status, delivery and billing have to agree across all of them. It's improved steadily, but I want background jobs that keep everything in sync automatically, so the numbers advertisers see and the amounts they're billed are always right.</li>
 </ul>
 <p class="aside">Vue.js on AWS, with Stripe billing and a programmatic DSP integration.</p>

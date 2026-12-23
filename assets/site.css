@@ -283,3 +283,10 @@ a.frame:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--
 .chips li { font-size: 14px; font-weight: 700; line-height: 1; padding: 7px 12px; border-radius: 999px; background: var(--hi-soft); color: var(--navy); border: 1.5px solid transparent; white-space: nowrap; }
 .chips li.tech { background: #fff; color: var(--mute); border-color: var(--rule); font-weight: 600; }
 .cs-top .chips { margin-top: 18px; }
+
+/* One line of results under the intro */
+.hero .lead:has(+ .proof) { margin-bottom: 14px; }
+.hero .proof { margin: 0 auto 58px; font-size: clamp(16px, 1.5vw, 18px); font-weight: 800; color: var(--navy); }
+.hero .proof span { margin: 0 6px; opacity: .5; }
+.hero .proof b { font-weight: inherit; white-space: nowrap; }
+@media (max-width: 720px) { .hero .proof { margin-bottom: 30px; } .hero .proof b { display: block; } .hero .proof span { display: none; } }
